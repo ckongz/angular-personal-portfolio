@@ -17,21 +17,19 @@ export class DataBinding {
   specialization = 'Web Development';
   skillName = 'Angular Development';
 
-  // 2. Property Binding
-  skillLevel = 85;
+  skillLevel = 40;
 
-  // 3. Event Binding
   increaseSkill(): void {
-    this.skillLevel = Math.min(100, this.skillLevel + 5);
+    this.skillLevel = Math.min(this.skillLevel + 10, 100);
   }
 
   decreaseSkill(): void {
-    this.skillLevel = Math.max(0, this.skillLevel - 5);
+    this.skillLevel = Math.max(this.skillLevel - 10, 0);
   }
 
   resetSkill(): void {
-    this.skillLevel = 85;
-  }
+    this.skillLevel = 40;
+}
 
   // 4. Two-Way Binding
   visitorName = '';

@@ -106,7 +106,7 @@
 
       <div class="projects-grid">
 
-        @for (project of projects; track project.id) {
+        @for (project of projects; track project.name) {
 
           <article class="project-card">
 
@@ -173,99 +173,183 @@
     <h2>Find your level.</h2>
 
     <p class="description">
-      Select a proficiency level to display its
-      corresponding description.
+      Explore my technical proficiencies and filter
+      them according to their current skill level.
+      Each proficiency displays a corresponding badge,
+      description and progress indicator.
     </p>
 
+    <!-- PROFICIENCY FILTER -->
+    <div class="proficiency-toolbar">
 
-    <div class="proficiency-selector">
+      <div class="proficiency-selector">
 
-    <label for="proficiency">
-        Select your proficiency level
-    </label>
+        <label for="proficiency">
+          Filter by proficiency level
+        </label>
 
-    <select
-        id="proficiency"
-        [(ngModel)]="proficiency"
-        class="proficiency-dropdown">
+        <select
+          id="proficiency"
+          [(ngModel)]="selectedLevel"
+          class="proficiency-dropdown">
 
-        <option value="Beginner">Beginner</option>
-        <option value="Intermediate">Intermediate</option>
-        <option value="Advanced">Advanced</option>
+          <option value="All">All Levels</option>
+          <option value="Beginner">Beginner</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Advanced">Advanced</option>
 
-    </select>
+        </select>
+
+      </div>
+
+      <span class="project-count" aria-live="polite">
+        {{ filteredProficiencies().length }}
+        OF {{ proficiencies.length }} PROFICIENCIES
+      </span>
 
     </div>
 
+    <!-- FILTERED PROFICIENCIES -->
+    <div class="proficiency-grid">
 
-    @switch (proficiency) {
+      @for (item of filteredProficiencies(); track item.name) {
 
-      @case ('Beginner') {
+        <article class="proficiency-card">
 
-        <div class="level-result beginner">
+          <div class="proficiency-card-header">
 
-          <span class="level-icon">✧</span>
+            <div>
+              <span class="eyebrow">TECHNICAL PROFICIENCY</span>
+              <h3>{{ item.name }}</h3>
+            </div>
 
-          <div>
-            <span class="eyebrow">LEVEL 01</span>
-            <h3>Beginner</h3>
-            <p>
-              Learning the fundamentals and building
-              confidence through practice.
-            </p>
+            <span class="proficiency-percentage">
+              {{ item.level }}%
+            </span>
+
           </div>
 
+          <!-- PROPERTY BINDING -->
+          <progress
+            class="proficiency-progress"
+            [value]="item.level"
+            max="100"
+            [attr.aria-label]="item.name + ' proficiency'">
+          </progress>
+
+          <!-- SWITCH CASES -->
+          @switch (getProficiencyLevel(item.level)) {
+
+            @case ('Beginner') {
+
+              <div class="level-result beginner">
+
+                <span class="level-icon">✧</span>
+
+                <div>
+                  <span class="eyebrow">LEVEL 01</span>
+                  <h3>Beginner</h3>
+
+                  <p>
+                    Learning the fundamentals and building
+                    confidence through practice.
+                  </p>
+                </div>
+
+              </div>
+
+            }
+
+            @case ('Intermediate') {
+
+              <div class="level-result intermediate">
+
+                <span class="level-icon">◎</span>
+
+                <div>
+                  <span class="eyebrow">LEVEL 02</span>
+                  <h3>Intermediate</h3>
+
+                  <p>
+                    Applying knowledge to practical projects
+                    and developing stronger technical skills.
+                  </p>
+                </div>
+
+              </div>
+
+            }
+
+            @case ('Advanced') {
+
+              <div class="level-result advanced">
+
+                <span class="level-icon">✦</span>
+
+                <div>
+                  <span class="eyebrow">LEVEL 03</span>
+                  <h3>Advanced</h3>
+
+                  <p>
+                    Creating sophisticated solutions using
+                    advanced concepts and best practices.
+                  </p>
+                </div>
+
+              </div>
+
+            }
+
+          }
+
+        </article>
+
+      } @empty {
+
+        <div class="empty-state">
+
+          <span class="empty-icon">✧</span>
+
+          <h3>No matching proficiencies.</h3>
+
+          <p>
+            There are currently no proficiencies classified
+            under the {{ selectedLevel }} level.
+            Select another level to continue exploring.
+          </p>
+
+          <button
+            type="button"
+            class="primary-button"
+            (click)="selectedLevel = 'All'">
+            Show All Proficiencies
+          </button>
+
         </div>
 
       }
 
-      @case ('Intermediate') {
+    </div>
 
-        <div class="level-result intermediate">
+    <!-- CLASSIFICATION GUIDE -->
+    <div class="classification-guide">
 
-          <span class="level-icon">◎</span>
+      <span class="classification-item">
+        <span class="level-dot beginner-dot"></span>
+        Beginner: 0–59%
+      </span>
 
-          <div>
-            <span class="eyebrow">LEVEL 02</span>
-            <h3>Intermediate</h3>
-            <p>
-              Applying knowledge to practical projects
-              and developing stronger technical skills.
-            </p>
-          </div>
+      <span class="classification-item">
+        <span class="level-dot intermediate-dot"></span>
+        Intermediate: 60–84%
+      </span>
 
-        </div>
+      <span class="classification-item">
+        <span class="level-dot advanced-dot"></span>
+        Advanced: 85–100%
+      </span>
 
-      }
-
-      @case ('Advanced') {
-
-        <div class="level-result advanced">
-
-          <span class="level-icon">✦</span>
-
-          <div>
-            <span class="eyebrow">LEVEL 03</span>
-            <h3>Advanced</h3>
-            <p>
-              Creating sophisticated solutions using
-              advanced concepts and best practices.
-            </p>
-          </div>
-
-        </div>
-
-      }
-
-      @default {
-
-        <div class="level-result">
-          <p>Please select a proficiency level.</p>
-        </div>
-
-      }
-
-    }
+    </div>
 
   </section>
 

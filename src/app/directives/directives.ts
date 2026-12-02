@@ -1,15 +1,18 @@
 
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Proficiency } from '../proficiency';
 
 interface Project {
-  id: number;
   name: string;
   description: string;
   technologies: string;
   icon: string;
   category: string;
 }
+
+type ProficiencyLevel = 'Beginner' | 'Intermediate' | 'Advanced';
+type ProficiencyFilter = 'All' | ProficiencyLevel;
 
 @Component({
   selector: 'app-directives',
@@ -28,36 +31,33 @@ export class Directives {
   }
 
   // @for - List Rendering
-  originalProjects: Project[] = [
-    {
-      id: 1,
-      name: 'Bonappe-Find',
-      description: 'A restaurant discovery platform connecting users with places to eat.',
-      technologies: 'Vue.js • Express • MongoDB',
-      icon: '✦',
-      category: 'WEB DEVELOPMENT'
-    },
-    {
-      id: 2,
-      name: 'ALFI Website Redesign',
-      description: 'A website redesign focused on accessibility, navigation and user experience.',
-      technologies: 'Figma • UI/UX • Prototyping',
-      icon: '✧',
-      category: 'UI/UX DESIGN'
-    },
-    {
-      id: 3,
-      name: 'Angular CV Portfolio',
-      description: 'An interactive personal portfolio demonstrating Angular components and routing.',
-      technologies: 'Angular • TypeScript • CSS',
-      icon: '⌘',
-      category: 'FRONTEND DEVELOPMENT'
-    }
-  ];
+originalProjects: Project[] = [
+  {
+    name: 'Bonappe-Find',
+    description: 'A restaurant discovery platform connecting users with places to eat.',
+    technologies: 'Vue.js • Express • MongoDB',
+    icon: '✦',
+    category: 'WEB DEVELOPMENT'
+  },
+  {
+    name: 'ALFI Website Redesign',
+    description: 'A website redesign focused on accessibility, navigation and user experience.',
+    technologies: 'Figma • UI/UX • Prototyping',
+    icon: '✧',
+    category: 'UI/UX DESIGN'
+  },
+  {
+    name: 'Angular CV Portfolio',
+    description: 'An interactive personal portfolio demonstrating Angular components and routing.',
+    technologies: 'Angular • TypeScript • CSS',
+    icon: '⌘',
+    category: 'FRONTEND DEVELOPMENT'
+  }
+];
 
   projects: Project[] = [...this.originalProjects];
 
-  // @empty - Empty List Handling
+  // @empty - Empty Project List
   clearProjects(): void {
     this.projects = [];
   }
@@ -66,10 +66,38 @@ export class Directives {
     this.projects = [...this.originalProjects];
   }
 
-  // @switch - Multiple Conditions
-  proficiency: string = 'Advanced';
+  // Proficiency data matching the Home page
+  proficiencies: Proficiency[] = [
+    { name: 'Frontend Development', level: 85 },
+    { name: 'UI/UX Design', level: 90 },
+    { name: 'Backend Development', level: 75 },
+    { name: 'Database Management', level: 80 }
+  ];
 
-  setProficiency(level: string): void {
-    this.proficiency = level;
+  // Selected proficiency filter
+  selectedLevel: ProficiencyFilter = 'All';
+
+  // Convert numerical percentages into proficiency levels
+  getProficiencyLevel(level: number): ProficiencyLevel {
+    if (level >= 85) {
+      return 'Advanced';
+    }
+
+    if (level >= 60) {
+      return 'Intermediate';
+    }
+
+    return 'Beginner';
+  }
+
+  // Filter proficiencies according to the selected level
+  filteredProficiencies(): Proficiency[] {
+    if (this.selectedLevel === 'All') {
+      return this.proficiencies;
+    }
+
+    return this.proficiencies.filter(
+      item => this.getProficiencyLevel(item.level) === this.selectedLevel
+    );
   }
 }

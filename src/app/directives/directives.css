@@ -421,3 +421,230 @@ button.active:hover {
   background: #211a3b;
   color: #ece9ff;
 }
+
+
+/* =========================================
+   PROFICIENCY FILTERING
+========================================= */
+
+.proficiency-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.proficiency-toolbar .proficiency-selector {
+  flex: 1;
+  min-width: 0;
+  max-width: 400px;
+}
+
+.proficiency-toolbar .project-count {
+  padding-bottom: 15px;
+}
+
+.proficiency-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.proficiency-card {
+  min-width: 0;
+  padding: 25px;
+  border: 1px solid #c4a9ff35;
+  border-radius: 20px;
+  background: linear-gradient(
+    145deg,
+    #211a3b,
+    #17152f
+  );
+  transition: transform .3s, box-shadow .3s;
+}
+
+.proficiency-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px #6545b433;
+}
+
+.proficiency-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.proficiency-card-header h3 {
+  margin: 12px 0;
+  color: white;
+  font-size: 21px;
+  line-height: 1.4;
+}
+
+.proficiency-percentage {
+  flex-shrink: 0;
+  color: #a5f3eb;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+/* Proficiency progress bar */
+
+.proficiency-progress {
+  display: block;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 9px;
+  margin: 15px 0 20px;
+  overflow: hidden;
+  border: none;
+  border-radius: 20px;
+  background: #ffffff10;
+  accent-color: #a5f3eb;
+}
+
+.proficiency-progress::-webkit-progress-bar {
+  background: #ffffff10;
+  border-radius: 20px;
+}
+
+.proficiency-progress::-webkit-progress-value {
+  background: linear-gradient(
+    90deg,
+    #a5f3eb,
+    #c39aff
+  );
+  border-radius: 20px;
+}
+
+.proficiency-progress::-moz-progress-bar {
+  background: linear-gradient(
+    90deg,
+    #a5f3eb,
+    #c39aff
+  );
+  border-radius: 20px;
+}
+
+/* Proficiency level cards */
+
+.proficiency-card .level-result {
+  box-sizing: border-box;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 20px;
+  margin-top: 0;
+  border-radius: 15px;
+}
+
+.proficiency-card .level-result h3 {
+  font-size: 20px;
+  margin: 8px 0;
+}
+
+.proficiency-card .level-result p {
+  font-size: 12px;
+}
+
+.proficiency-card .level-icon {
+  flex-shrink: 0;
+  font-size: 32px;
+}
+
+/* Classification guide */
+
+.classification-guide {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px 25px;
+  margin-top: 30px;
+  padding: 18px;
+  border: 1px solid #c4a9ff25;
+  border-radius: 14px;
+  background: #ffffff05;
+}
+
+.classification-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #b5adc9;
+  font-size: 11px;
+}
+
+.level-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.beginner-dot {
+  background: #93c5fd;
+}
+
+.intermediate-dot {
+  background: #c39aff;
+}
+
+.advanced-dot {
+  background: #a5f3eb;
+}
+
+/* Responsive proficiency layout */
+
+@media (max-width: 850px) {
+  .proficiency-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+
+  .proficiency-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .proficiency-toolbar .proficiency-selector {
+    max-width: 100%;
+  }
+
+  .proficiency-toolbar .project-count {
+    padding-bottom: 0;
+  }
+
+  .proficiency-card {
+    padding: 18px;
+  }
+
+  .proficiency-card-header h3 {
+    font-size: 18px;
+  }
+
+  .proficiency-percentage {
+    font-size: 24px;
+  }
+
+  .proficiency-card .level-result {
+    flex-direction: row;
+    padding: 15px;
+  }
+
+  .classification-guide {
+    justify-content: flex-start;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proficiency-card {
+    transition: none;
+  }
+}
