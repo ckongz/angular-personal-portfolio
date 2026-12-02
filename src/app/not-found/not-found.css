@@ -1,0 +1,119 @@
+
+:host {
+  display: block;
+}
+
+.not-found-page {
+  min-height: 85vh;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 20px;
+  background:
+    radial-gradient(ellipse at 15% 20%, #28215b, transparent 45%),
+    radial-gradient(ellipse at 85% 80%, #30184e, transparent 45%),
+    #0b0c1d;
+  color: #ece9ff;
+}
+
+.error-card {
+  width: 100%;
+  max-width: 650px;
+  box-sizing: border-box;
+  padding: 55px 30px;
+  text-align: center;
+  border: 1px solid #c39aff44;
+  border-radius: 30px;
+  background: linear-gradient(145deg, #211a3b, #17152f);
+  box-shadow: 0 20px 70px #0004;
+}
+
+.eyebrow {
+  color: #a5f3eb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.planet {
+  font-size: 65px;
+  color: #c39aff;
+  margin-top: 25px;
+  text-shadow: 0 0 35px #c39aff88;
+  animation: float 3s ease-in-out infinite;
+}
+
+h1 {
+  font-size: clamp(100px, 20vw, 170px);
+  line-height: 1;
+  margin: 10px 0;
+  font-weight: 900;
+  letter-spacing: -8px;
+  background: linear-gradient(100deg, #a5f3eb, #c39aff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+h2 {
+  color: white;
+  font-size: 30px;
+  margin: 20px 0 15px;
+}
+
+p {
+  max-width: 400px;
+  margin: 0 auto 35px;
+  color: #b5adc9;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.home-button {
+  display: inline-block;
+  padding: 15px 28px;
+  border-radius: 12px;
+  background: linear-gradient(100deg, #a5f3eb, #c39aff);
+  color: #18112f;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 800;
+  transition: transform .3s;
+}
+
+.home-button:hover {
+  transform: translateY(-4px);
+}
+
+.home-button:focus-visible {
+  outline: 2px solid #a5f3eb;
+  outline-offset: 4px;
+}
+
+.footer-text {
+  margin-top: 45px;
+  color: #b5adc9;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planet {
+    animation: none;
+  }
+
+  .home-button {
+    transition: none;
+  }
+}

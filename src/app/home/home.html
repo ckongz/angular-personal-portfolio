@@ -1,0 +1,375 @@
+
+<div class="portfolio">
+
+  <!-- COSMIC HEADER -->
+  <app-header
+    [fullName]="fullName"
+    [title]="title"
+    [introduction]="introduction"
+    [email]="email"
+    [phone]="phone">
+  </app-header>
+
+  <main class="main-content">
+
+    <!-- ABOUT -->
+    <div class="section-intro">
+      <span class="eyebrow">01 / THE HUMAN BEHIND THE CODE</span>
+      <h2>Meet the <em>creator.</em></h2>
+      <p>A little about who I am and what drives me to build.</p>
+    </div>
+
+    <section class="intro-grid" id="about">
+
+      <div class="profile-card-section">
+        <app-profile-card></app-profile-card>
+      </div>
+
+      <article class="content-card education-card">
+        <div class="card-heading">
+          <span class="section-icon">✧</span>
+
+          <div>
+            <span class="section-label">MY ACADEMIC JOURNEY</span>
+            <h2 class="section-title">Education</h2>
+          </div>
+        </div>
+
+        <div class="education-content">
+          <span class="education-tag">CURRENTLY STUDYING</span>
+
+          <h3>Holy Angel University</h3>
+
+          <p class="degree">
+            Bachelor of Science in Information Technology
+          </p>
+
+          <p class="education-detail">
+            Third Year · School of Computing
+          </p>
+
+          <p class="education-detail">
+            Angeles City, Pampanga, Philippines
+          </p>
+
+          <div class="education-line">
+            ✦ &nbsp; Always learning, always creating.
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- SKILLS -->
+    <section class="skills-area" id="skills">
+
+      <div class="section-intro">
+        <span class="eyebrow">02 / MY CREATIVE TOOLBOX</span>
+        <h2>Skills in my <em>orbit.</em></h2>
+
+        <p>
+          Technologies I use to bring thoughtful
+          digital experiences to life.
+        </p>
+      </div>
+
+      <div class="skills-panel">
+        <app-skills
+          [skills]="skills"
+          [proficiencies]="proficiencies"
+          (skillSelected)="onSkillSelected($event)">
+        </app-skills>
+      </div>
+
+      <div class="interaction-card">
+        <span class="interaction-icon">✦</span>
+
+        <div>
+          <h3>Interactive skill explorer</h3>
+
+          @if (selectedSkill) {
+            <p aria-live="polite">
+              Currently exploring:
+              <strong class="selected-pill">
+                {{ selectedSkill }}
+              </strong>
+            </p>
+          } @else {
+            <p>
+              Choose a skill above to see Angular component
+              communication in action.
+            </p>
+          }
+        </div>
+
+        <span class="interaction-signal">● LIVE</span>
+      </div>
+
+    </section>
+
+    <!-- SELECTED PROJECTS -->
+    <section class="projects-section" id="projects">
+
+      <div class="section-intro">
+        <span class="eyebrow">03 / SELECTED WORK</span>
+        <h2>Little ideas. <em>Big galaxies.</em></h2>
+
+        <p>
+          Projects where development meets curiosity and design.
+        </p>
+      </div>
+
+      <div class="projects-grid">
+
+        <article class="project-card project-feature">
+
+          <div class="project-visual">
+            <div class="mock-browser">
+
+              <div class="mock-top">
+                ● &nbsp; ● &nbsp; ●
+                <span>bonappe-find / app</span>
+              </div>
+
+              <div class="mock-content">
+                <span>✦ BONAPPE</span>
+                <h3>Discover something delicious.</h3>
+
+                <div class="mock-search">
+                  Search restaurants...
+                  <span>⌕</span>
+                </div>
+
+                <div class="mock-tiles">
+                  <i></i><i></i><i></i>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="project-info">
+            <span class="project-index">
+              FEATURED PROJECT / 01
+            </span>
+
+            <h3>Bonappe-Find</h3>
+
+            <p>
+              A restaurant discovery web application
+              connecting users with places to eat,
+              built with Vue, Express and MongoDB.
+            </p>
+
+            <div class="project-tags">
+              <span>Vue.js</span>
+              <span>Node.js</span>
+              <span>MongoDB</span>
+              <span>UI/UX</span>
+            </div>
+          </div>
+
+        </article>
+
+        <article class="project-card">
+
+          <div class="project-graphic graphic-design">
+            <span>✧</span>
+            <div class="graphic-caption">
+              DESIGN
+              WITH PURPOSE.
+            </div>
+          </div>
+
+          <div class="project-info">
+            <span class="project-index">
+              DESIGN PROJECT / 02
+            </span>
+
+            <h3>ALFI Website Redesign</h3>
+
+            <p>
+              A concept redesign focused on clearer navigation,
+              accessible layouts and a more meaningful user journey.
+            </p>
+
+            <div class="project-tags">
+              <span>Figma</span>
+              <span>UI Design</span>
+              <span>Prototyping</span>
+            </div>
+          </div>
+
+        </article>
+
+        <article class="project-card">
+
+          <div class="project-graphic graphic-angular">
+            <span class="graphic-bracket">&lt; / &gt;</span>
+
+            <div class="graphic-caption">
+              BUILD. TEST.
+              IMPROVE.
+            </div>
+          </div>
+
+          <div class="project-info">
+            <span class="project-index">
+              DEVELOPMENT / 03
+            </span>
+
+            <h3>Angular CV Portfolio</h3>
+
+            <p>
+              This interactive, component-based portfolio
+              uses reusable Angular components,
+              input bindings and event handling.
+            </p>
+
+            <div class="project-tags">
+              <span>Angular</span>
+              <span>TypeScript</span>
+              <span>CSS</span>
+            </div>
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- TOOLS -->
+    <section class="tools-section" id="tools">
+
+      <div class="section-intro">
+        <span class="eyebrow">04 / MY DIGITAL WORKSPACE</span>
+        <h2>Tools of the <em>trade.</em></h2>
+
+        <p>
+          A few essentials behind the scenes of my workflow.
+        </p>
+      </div>
+
+      <div class="tools-grid">
+
+        @for (tool of tools; track tool) {
+
+          <div class="tool-card">
+            <span class="tool-icon">
+
+              @switch (tool) {
+                @case ('Visual Studio Code') { ⌘ }
+                @case ('GitHub') { ◎ }
+                @case ('Postman') { ↗ }
+                @case ('Figma') { ✿ }
+              }
+
+            </span>
+
+            <span>{{ tool }}</span>
+            <span class="tool-arrow">↗</span>
+          </div>
+
+        }
+
+      </div>
+
+    </section>
+
+    <!-- ANGULAR INTERACTION -->
+    <section
+      class="act1-interaction"
+      aria-labelledby="act1-interaction-heading">
+
+      <div class="interaction-stars" aria-hidden="true">
+        ✦ &nbsp; ✧ &nbsp; ✦
+      </div>
+
+      <span class="eyebrow">05 / A LITTLE INTERACTION</span>
+
+      <h2 id="act1-interaction-heading">
+        Make a little <em>magic.</em>
+      </h2>
+
+      <p>
+        A tiny Angular experiment:
+        every click creates a new moment.
+      </p>
+
+      <button type="button" (click)="showMessage()">
+        Click for some stardust ✦
+      </button>
+
+      <p class="act1-message" aria-live="polite">
+        {{ clickMessage }}
+      </p>
+
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact-banner" id="contact">
+
+      <div class="contact-art" aria-hidden="true">
+        <div class="contact-orb">✦</div>
+      </div>
+
+      <div class="contact-copy">
+        <span class="contact-eyebrow">
+          06 / OPEN A NEW CONNECTION
+        </span>
+
+        <h2>
+          Have an idea?
+          <em>Let's make it cosmic.</em>
+        </h2>
+
+        <p class="contact-description">
+          I'm always excited to learn, collaborate
+          and turn creative ideas into experiences
+          that matter.
+        </p>
+
+        <div class="contact-details">
+
+          <a
+            [href]="'mailto:' + email"
+            class="contact-detail">
+            <span>✉</span>
+            {{ email }}
+          </a>
+
+          <a
+            [href]="'tel:' + phone"
+            class="contact-detail">
+            <span>☎</span>
+            {{ phone }}
+          </a>
+
+          <span class="contact-detail">
+            <span>⌖</span>
+            {{ location }}
+          </span>
+
+        </div>
+
+        <a
+          [href]="'mailto:' + email"
+          class="contact-button">
+          Send me a message ↗
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- MAIN FOOTER -->
+  <app-footer
+    [fullName]="fullName"
+    [year]="year"
+    [proficiencies]="proficiencies">
+  </app-footer>
+
+</div>

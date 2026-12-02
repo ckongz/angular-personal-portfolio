@@ -1,59 +1,34 @@
-# MyFirstApp
+# Sophia Casey M. Ong — Cosmic Angular CV ✦
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.6.
+A responsive, cosmic-inspired CV portfolio created for **PRE_ACT3 / Lab Activity Guide 2**.
 
-## Development server
+## Start
 
-To start a local development server, run:
+1. Install Node.js LTS.
+2. In this `my-first-app` directory run `npm install`.
+3. Run `npm start` (or `npx ng serve`).
+4. Visit http://localhost:4200.
 
-```bash
-ng serve
-```
+## Verify
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/ `. The application will automatically reload whenever you modify any of the source files.
+- `npm run build` — check Angular compilation.
+- `npm test` — run Angular component tests.
+- F12 → Console — capture a screenshot with no errors.
+- Capture a screenshot of the full CV at localhost:4200 and a screenshot of `src/app` folder structure.
 
-## Code scaffolding
+## Required source files
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- `src/app/app.html`, `src/app/app.css`, `src/app/app.ts`
+- `src/app/header/header.html`, `header.css`, `header.ts`
+- `src/app/skills/skills.html`, `skills.css`, `skills.ts`
+- `src/app/footer/footer.html`, `footer.css`, `footer.ts`
 
-```bash
-ng generate component component-name
-```
+## Lab customization evidence
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- Original midnight-purple / ultraviolet / mint-neon cosmic gradient palette.
+- Animated orbital planet, starfield, floating elements, gradient headings, glass cards, responsive layouts, and hover effects.
+- Personalized About, Education, Skills, Projects, Toolkit, interactive button and Contact sections.
+- Angular input/output bindings and three component checkpoint demonstrations.
+- Reduced-motion support for users who prefer less animation.
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**Note:** Project visuals are stylized illustrations, not live screenshots. The skills percentages are self-assessed.

@@ -1,0 +1,277 @@
+
+<div class="directives-page">
+
+  <!-- PAGE HEADER -->
+  <header class="page-header">
+
+    <span class="eyebrow">✦ ANGULAR LAB / 03</span>
+
+    <h1>Directives <em>& Control Flow.</em></h1>
+
+    <p>
+      Discover how Angular creates dynamic experiences
+      through conditional rendering and reusable data.
+    </p>
+
+    <div class="header-tags">
+      <span>Conditional Rendering</span>
+      <span>List Rendering</span>
+      <span>Dynamic Content</span>
+    </div>
+
+  </header>
+
+  <!-- CONDITIONAL RENDERING -->
+  <section class="control-card">
+
+    <div class="card-top">
+      <span class="eyebrow">01 / CONDITIONAL RENDERING</span>
+      <span class="card-icon">✧</span>
+    </div>
+
+    <h2>Explore my universe.</h2>
+
+    <p class="description">
+      Choose whether to display or hide my personal projects.
+    </p>
+
+    <button
+      type="button"
+      class="primary-button"
+      (click)="toggleProjects()">
+
+      {{ showProjects ? 'Hide Projects' : 'Show Projects' }}
+
+    </button>
+
+    @if (showProjects) {
+
+      <div class="status-message visible">
+        <span>●</span>
+        Projects are currently visible.
+      </div>
+
+    } @else {
+
+      <div class="status-message hidden">
+        <span>○</span>
+        Projects are currently hidden.
+      </div>
+
+    }
+
+  </section>
+
+  <!-- LIST RENDERING -->
+  @if (showProjects) {
+
+    <section class="control-card">
+
+      <div class="card-top">
+        <span class="eyebrow">02 / LIST RENDERING</span>
+        <span class="card-icon">◎</span>
+      </div>
+
+      <h2>Little ideas. Big galaxies.</h2>
+
+      <p class="description">
+        A collection of my personal development
+        and design projects.
+      </p>
+
+      <div class="project-toolbar">
+
+        <span class="project-count">
+          {{ projects.length }} PROJECTS
+        </span>
+
+        <div class="button-group">
+
+          <button
+            type="button"
+            (click)="clearProjects()"
+            [disabled]="projects.length === 0">
+            Clear Projects
+          </button>
+
+          <button
+            type="button"
+            (click)="restoreProjects()">
+            Restore Projects
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="projects-grid">
+
+        @for (project of projects; track project.id) {
+
+          <article class="project-card">
+
+            <div class="project-visual">
+              <span>{{ project.icon }}</span>
+            </div>
+
+            <div class="project-info">
+
+              <span class="project-category">
+                {{ project.category }}
+              </span>
+
+              <h3>{{ project.name }}</h3>
+
+              <p>{{ project.description }}</p>
+
+              <div class="technology-tag">
+                {{ project.technologies }}
+              </div>
+
+            </div>
+
+          </article>
+
+        } @empty {
+
+          <div class="empty-state">
+
+            <span class="empty-icon">✧</span>
+
+            <h3>No projects in this universe.</h3>
+
+            <p>
+              Your project collection is currently empty.
+              Restore your projects to explore them again.
+            </p>
+
+            <button
+              type="button"
+              class="primary-button"
+              (click)="restoreProjects()">
+              Restore Projects
+            </button>
+
+          </div>
+
+        }
+
+      </div>
+
+    </section>
+
+  }
+
+  <!-- SWITCH CONTROL FLOW -->
+  <section class="control-card">
+
+    <div class="card-top">
+      <span class="eyebrow">03 / SWITCH CONTROL FLOW</span>
+      <span class="card-icon">↗</span>
+    </div>
+
+    <h2>Find your level.</h2>
+
+    <p class="description">
+      Select a proficiency level to display its
+      corresponding description.
+    </p>
+
+
+    <div class="proficiency-selector">
+
+    <label for="proficiency">
+        Select your proficiency level
+    </label>
+
+    <select
+        id="proficiency"
+        [(ngModel)]="proficiency"
+        class="proficiency-dropdown">
+
+        <option value="Beginner">Beginner</option>
+        <option value="Intermediate">Intermediate</option>
+        <option value="Advanced">Advanced</option>
+
+    </select>
+
+    </div>
+
+
+    @switch (proficiency) {
+
+      @case ('Beginner') {
+
+        <div class="level-result beginner">
+
+          <span class="level-icon">✧</span>
+
+          <div>
+            <span class="eyebrow">LEVEL 01</span>
+            <h3>Beginner</h3>
+            <p>
+              Learning the fundamentals and building
+              confidence through practice.
+            </p>
+          </div>
+
+        </div>
+
+      }
+
+      @case ('Intermediate') {
+
+        <div class="level-result intermediate">
+
+          <span class="level-icon">◎</span>
+
+          <div>
+            <span class="eyebrow">LEVEL 02</span>
+            <h3>Intermediate</h3>
+            <p>
+              Applying knowledge to practical projects
+              and developing stronger technical skills.
+            </p>
+          </div>
+
+        </div>
+
+      }
+
+      @case ('Advanced') {
+
+        <div class="level-result advanced">
+
+          <span class="level-icon">✦</span>
+
+          <div>
+            <span class="eyebrow">LEVEL 03</span>
+            <h3>Advanced</h3>
+            <p>
+              Creating sophisticated solutions using
+              advanced concepts and best practices.
+            </p>
+          </div>
+
+        </div>
+
+      }
+
+      @default {
+
+        <div class="level-result">
+          <p>Please select a proficiency level.</p>
+        </div>
+
+      }
+
+    }
+
+  </section>
+
+  <footer class="page-footer">
+    <span>✦ CASEY'S CREATIVE UNIVERSE</span>
+    <span>PRE_ACT4 / DIRECTIVES</span>
+  </footer>
+
+</div>

@@ -1,0 +1,216 @@
+
+<div class="binding-page">
+
+  <header class="page-header">
+    <span class="eyebrow">✦ ANGULAR LAB / 02</span>
+
+    <h1>Data <em>Binding.</em></h1>
+
+    <p>
+      Explore how Angular connects component data,
+      templates, and user interactions.
+    </p>
+
+    <div class="header-tags">
+      <span>Interpolation</span>
+      <span>Property</span>
+      <span>Event</span>
+      <span>Two-Way</span>
+    </div>
+  </header>
+
+  <div class="binding-grid">
+
+    <!-- 01 INTERPOLATION -->
+    <section class="binding-card">
+
+      <div class="card-top">
+        <span class="card-number">01 / INTERPOLATION</span>
+        <span class="card-icon">✧</span>
+      </div>
+
+      <h2>Meet the Developer.</h2>
+
+      <p class="description">
+        Displays component data directly in the HTML template.
+      </p>
+
+      <div class="profile-preview">
+        <span class="small-label">DEVELOPER PROFILE</span>
+
+        <h3>{{ fullName }}</h3>
+
+        <p>{{ course }}</p>
+
+        <span class="tag">{{ specialization }}</span>
+      </div>
+
+      <div class="code-label">
+        Syntax: double curly braces
+      </div>
+
+    </section>
+
+    <!-- 02 PROPERTY BINDING -->
+    <section class="binding-card">
+
+      <div class="card-top">
+        <span class="card-number">02 / PROPERTY BINDING</span>
+        <span class="card-icon">◎</span>
+      </div>
+
+      <h2>Skill in Progress.</h2>
+
+      <p class="description">
+        Binds a component value to an HTML element property.
+      </p>
+
+      <div class="skill-preview">
+
+        <div class="skill-heading">
+          <span>{{ skillName }}</span>
+          <strong>{{ skillLevel }}%</strong>
+        </div>
+
+        <progress
+          [value]="skillLevel"
+          [max]="100"
+          aria-label="Angular skill proficiency">
+        </progress>
+
+        <div class="progress-labels">
+          <span>BEGINNER</span>
+          <span>EXPERT</span>
+        </div>
+
+      </div>
+
+      <div class="code-label">
+        Syntax: [value]="skillLevel"
+      </div>
+
+    </section>
+
+    <!-- 03 EVENT BINDING -->
+    <section class="binding-card">
+
+      <div class="card-top">
+        <span class="card-number">03 / EVENT BINDING</span>
+        <span class="card-icon">↗</span>
+      </div>
+
+      <h2>Level Up.</h2>
+
+      <p class="description">
+        Responds to button clicks and updates the skill level.
+      </p>
+
+      <div class="counter-preview">
+
+        <span class="small-label">CURRENT SKILL LEVEL</span>
+
+        <div class="counter-value">
+          {{ skillLevel }}<small>%</small>
+        </div>
+
+        <div class="button-group">
+
+          <button
+            type="button"
+            (click)="decreaseSkill()"
+            [disabled]="skillLevel === 0">
+            − 5
+          </button>
+
+          <button
+            type="button"
+            class="primary-button"
+            (click)="increaseSkill()"
+            [disabled]="skillLevel === 100">
+            + 5
+          </button>
+
+          <button
+            type="button"
+            (click)="resetSkill()">
+            Reset
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="code-label">
+        Syntax: (click)="increaseSkill()"
+      </div>
+
+    </section>
+
+    <!-- 04 TWO-WAY BINDING -->
+    <section class="binding-card">
+
+      <div class="card-top">
+        <span class="card-number">04 / TWO-WAY BINDING</span>
+        <span class="card-icon">✦</span>
+      </div>
+
+      <h2>Make a Connection.</h2>
+
+      <p class="description">
+        Synchronizes user input and component data in real time.
+      </p>
+
+      <div class="form-group">
+
+        <label for="visitorName">Your Name</label>
+
+        <input
+          id="visitorName"
+          type="text"
+          [(ngModel)]="visitorName"
+          placeholder="Enter your name">
+
+        <label for="visitorMessage">Your Message</label>
+
+        <textarea
+          id="visitorMessage"
+          [(ngModel)]="visitorMessage"
+          placeholder="Write something..."
+          rows="3">
+        </textarea>
+
+      </div>
+
+      <div class="message-preview" aria-live="polite">
+
+        <span class="small-label">LIVE MESSAGE PREVIEW</span>
+
+        <h3>Hello, {{ visitorName || 'Visitor' }}! ✦</h3>
+
+        <p>
+          {{ visitorMessage || 'Your message will appear here.' }}
+        </p>
+
+      </div>
+
+      <button
+        type="button"
+        class="clear-button"
+        (click)="clearMessage()">
+        Clear Message
+      </button>
+
+      <div class="code-label">
+        Syntax: [(ngModel)]="visitorName"
+      </div>
+
+    </section>
+
+  </div>
+
+  <footer class="page-footer">
+    <span>✦ CASEY'S CREATIVE UNIVERSE</span>
+    <span>PRE_ACT4 / DATA BINDING</span>
+  </footer>
+
+</div>
